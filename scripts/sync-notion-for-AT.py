@@ -78,7 +78,7 @@ def block_text(block):
         language = data.get("language", "")
         return FENCE + language + "\n" + rich_text(data.get("rich_text", [])) + "\n" + FENCE
     if kind == "child_page":
-        return f"**{data.get('title', 'Untitled page')}**"
+        return ""
     if kind == "bookmark":
         url = data.get("url", "")
         caption = rich_text(data.get("caption", [])) or url
@@ -138,7 +138,7 @@ def render_blocks(blocks, depth=0):
                 lines.extend(rendered[1:])
         elif content:
             lines.append(content)
-        if block.get("has_children") and kind != "table":
+        if block.get("has_children") and kind not in ("table", "child_page"):
             nested = render_blocks(get_children(block["id"]), depth + 1)
             if nested:
                 lines.append(nested)
