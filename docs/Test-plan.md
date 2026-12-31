@@ -136,6 +136,10 @@ Assume week starts Friday unless specified.
 | WEEK-08 | One-time task completed | Excluded from weekly report. |
 | WEEK-09 | Period has zero eligible dates | Clear empty/not-yet-eligible state. |
 | WEEK-10 | Inspect report UI | No percentage is calculated or displayed. |
+| WEEK-11 | Full 7-day eligible period, touched on 2 days | Touched 2; untouched 5/7 (slash always shown). |
+| WEEK-12 | Week of 5–11, task created on 9th, touched 9th and 10th | Touched 2; untouched 1/3. |
+| WEEK-13 | Task has zero eligible days in the period | Shown as not yet eligible; no fraction. |
+| WEEK-14 | Ongoing week with 4 elapsed eligible days | untouched X/4 (total is elapsed eligible days only). |
 
 ## 9. Monthly report tests
 
@@ -150,6 +154,9 @@ Assume week starts Friday unless specified.
 | MONTH-07 | Current month includes future dates | Future dates excluded from untouched counts. |
 | MONTH-08 | One-time task completed | Excluded from monthly report. |
 | MONTH-09 | Inspect report UI | No percentage is calculated or displayed. |
+| MONTH-10 | Full 30-day month, task touched on 10 days | Touched 10; untouched 20/30 (slash always shown). |
+| MONTH-11 | First partial month Dec 23–31, task created Dec 23 | untouched is shown as X/9. |
+| MONTH-12 | Task created after the month ends | Not yet eligible; no fraction. |
 
 ## 10. Data integrity and persistence tests
 

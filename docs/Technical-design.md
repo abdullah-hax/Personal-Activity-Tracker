@@ -141,6 +141,21 @@ For each task/report:
 
 - Exclude One-time tasks from report queries.
 
+### 5.5 Report display format
+
+- Touched: plain count, e.g. `Touched 2`.
+- Untouched: always `untouched X/Y` where X = untouched eligible days and Y = total eligible days for the task in the period. The `/` is always shown, including full weeks and full months (e.g. `untouched 5/7`).
+- If Y = 0 (task has no eligible days in the period), show a "not yet eligible" label instead of a fraction.
+- Y is a day count, never converted to a percentage.
+- Computed in the domain layer as a single formatter; UI never builds this string itself.
+
+### 5.6 Backup file format
+
+- Single UTF-8 JSON file: `format: "personal-activity-tracker-backup"`, `formatVersion: 1`, `exportedAt`, `data: { appMeta, categories, tasks, activity }` (see PRD/SRS Section 9).
+- Domain/data layer provides `validateBackup(json)` returning typed data or field-level errors; import rejects on any error before touching the database.
+- Import runs in one transaction: delete activity, tasks, categories, then insert from file and upsert app metadata; rollback on failure.
+- Export uses the same shape as the database canonical records, generated on the device and shared via the system file dialog (@capacitor/filesystem + @capacitor/share).
+
 ## 6. Persistence and migrations
 
 - Use a local relational database suitable for Android.

@@ -32,6 +32,10 @@
 | D-025 | Import behavior | Import replaces all data after a warning and confirmation. | Accepted |
 | D-026 | Reordering | No category/task reordering in the first release. | Accepted |
 | D-027 | Theme | Follow the system theme; no in-app option. | Accepted |
+| D-028 | Report untouched display | Untouched is always shown as `untouched X/Y` (X = untouched eligible days, Y = total eligible days for the task in the period) with a `/` even in full weeks/months. Touched is a plain count. Y = 0 shows "not yet eligible". Not a percentage. | Accepted |
+| D-029 | Backup file format | Single UTF-8 JSON file: `format: "personal-activity-tracker-backup"`, `formatVersion: 1`, `exportedAt`, `data: { appMeta, categories, tasks, activity }`. Import validates fully, replaces all data in one transaction. | Accepted |
+| D-030 | UI language | App UI is in English only. | Accepted |
+| D-031 | Android toolchain | JDK/Android SDK/emulator are not installed in the current development environment. Product owner will install them later; Android build/install/emulator tests are reported as not run until then. | Accepted |
 
 ## Explicitly not part of the current baseline
 
@@ -49,7 +53,13 @@
 
 ## Items requiring product-owner confirmation before implementation
 
-No open product decisions at present. The export file format will be proposed during technical review.
+No open product decisions at present. Export file format approved as D-029; report display format approved as D-028; UI language and Android toolchain approved as D-030/D-031.
+
+## Approved technical stack (technical approval gate)
+
+- React + TypeScript + Vite + Vitest, Capacitor 9 (core/android/cli), @capacitor-community/sqlite, @capacitor/filesystem, @capacitor/share, @capacitor/app, using the latest versions available at approval time.
+- Local SQLite database; tests use Node's built-in `node:sqlite` behind the same `SqlDatabase` interface.
+- Approved by product owner prior to implementation.
 
 ## Change control
 

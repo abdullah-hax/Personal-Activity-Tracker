@@ -260,6 +260,16 @@ Reports cover **Regular tasks only**. One-time tasks are always excluded. Show w
 
 - Clearly handle a period with zero eligible dates.
 
+### 8.4 Report display format
+
+- Applies to both weekly and monthly reports.
+- Touched days are shown as a plain number, e.g. `Touched 2`. This is a count, not a fraction.
+- Untouched days are always shown as a fraction `untouched X/Y`, where X is the untouched eligible days and Y is the total eligible days for that task in that period (the same value whether Y is 7, 28, 29, 30, 31, or a smaller partial count from a first partial period, an ongoing period, or a task created mid-period).
+- The `/` separator is always used, even when the period is a full seven-day week or a full calendar month (for example `untouched 5/7`).
+- When a task has zero eligible days in the period, untouched is not shown as a fraction; the task is labelled as not yet eligible for that period.
+- This fraction is a day count, not a percentage, and does not violate the no-percentages rule.
+- Example: week of 5–11, task created on 9th, touched on 9th and 10th → `Touched 2`, `untouched 1/3`.
+
 ## 9. Settings
 
 Initial settings include:
@@ -272,7 +282,29 @@ Initial settings include:
 
 - App information/version.
 
-Backup is manual export and import of the app data as a local file. Import replaces all current data, after a warning and user confirmation. An invalid or damaged file must leave current data unchanged. The export file format must be proposed and approved before implementation. Android cloud backup of app data is disabled.
+Backup is manual export and import of the app data as a local file. Import replaces all current data, after a warning and user confirmation. An invalid or damaged file must leave current data unchanged. Android cloud backup of app data is disabled.
+
+**Approved export file format (D-029):** a single UTF-8 JSON file with this shape:
+
+```json
+{
+  "format": "personal-activity-tracker-backup",
+  "formatVersion": 1,
+  "exportedAt": "<ISO-8601 UTC timestamp>",
+  "data": {
+    "appMeta": { "appStartDate": "YYYY-MM-DD", "weekStartDay": 5 },
+    "categories": [ { "id": "...", "sectionKind": "regular", "name": "...", "sortOrder": 1, "createdAt": "..." } ],
+    "tasks": [ { "id": "...", "sectionKind": "regular", "categoryId": null, "name": "...", "createdOn": "YYYY-MM-DD", "sortOrder": 1, "completedOn": null } ],
+    "activity": [ { "taskId": "...", "activityDate": "YYYY-MM-DD", "createdAt": "..." } ]
+  }
+}
+```
+
+- `weekStartDay` uses 0 = Sunday … 6 = Saturday; default Friday is 5.
+- Import validates the whole file before changing anything: format identifier, version, required fields, section kinds, category/section consistency, activity only for Regular tasks, no activity before task creation, no duplicates.
+- Import is one transaction that replaces app metadata, categories, tasks and activity; any failure rolls back completely.
+- A file with a different format or an unsupported `formatVersion` is rejected with a clear error and leaves current data unchanged.
+- App language is English (D-030).
 
 ## 10. UX and accessibility
 
