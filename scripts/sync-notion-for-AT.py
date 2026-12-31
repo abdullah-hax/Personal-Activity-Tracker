@@ -13,7 +13,10 @@ TICK = chr(96)
 FENCE = TICK * 3
 
 PAGES = [
-     ("43f664f05e7481a3a7fceed02ac51fb6", "docs/PRD.md"),
+     ("43f664f05e7481a3a7fceed02ac51fb6", "docs/PRD-SRS.md"),
+     ("445664f05e748157836dea2958461488", "docs/Technical-design.md"),
+     ("445664f05e74817db7d1c0d6dab8285e", "docs/Test-plan.md"),
+     ("445664f05e74811f9875cd06f7d634f9", "docs/Decision-log.md"),
 ]
 if not NOTION_TOKEN:
     sys.exit("ERROR: NOTION_TOKEN secret is missing.")
